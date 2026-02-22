@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartMeal Predictor</title>
+    <style>
+        body {{ font-family: Arial; text-align:center; background:#f4f6f8; }}
+        .box {{ background:white; padding:30px; margin:50px auto; width:400px;
+                border-radius:10px; box-shadow:0px 0px 10px #ccc; }}
+        button {{ padding:10px 20px; background:#2b7cff; color:white; border:none; }}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🍽️ SmartMeal Demand Predictor</h2>
+        <p>Click to predict today's demand</p>
+        <button onclick="predict()">Predict</button>
+        <h3 id="result"></h3>
+    </div>
+
+<script>
+function predict(){{
+fetch('http://127.0.0.1:5000/predict/1')
+.then(res => res.json())
+.then(data => {{
+document.getElementById("result").innerHTML =
+"Predicted Meals: " + data.predicted_meals +
+"<br>Recommended Quantity (kg): " + data.recommended_quantity_kg;
+}});
+}}
+</script>
+</body>
+</html>
